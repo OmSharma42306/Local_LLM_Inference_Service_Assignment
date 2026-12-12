@@ -41,9 +41,9 @@ export default function RMany(){
             if(device){
                 consumerTransport = device.createRecvTransport(msg.peerTransport);
                 console.log("consumer transport createad....");
-                 flushPending();
-            console.log("flushpending() ran");
-            console.log(`variable stats ,Transport ready : ${transportReady} and device loaded${deviceLoaded} ` )
+                //  flushPending();
+            // console.log("flushpending() ran");
+            // console.log(`variable stats ,Transport ready : ${transportReady} and device loaded${deviceLoaded} ` )
                 // consumerTransport events...
                 consumerTransport.on("connect",({dtlsParameters},callback)=>{
                     console.log("inside here!");
@@ -56,7 +56,7 @@ export default function RMany(){
         }else if(msg.type === "transportConnected"){
             consumerTransportPendingCallback();
              transportReady = true;
-            //  flushPending();
+             flushPending();
             console.log("transport connected..!");
         }else if(msg.type === "newProducer"){
             console.log("new producer logs");
@@ -114,7 +114,7 @@ export default function RMany(){
     }
 
     function requestConsume(producerId){
-        if(!deviceLoaded || !consumerTransport){
+        if(!deviceLoaded || !consumerTransport || !transportReady){
             pendingProducers.add(producerId);
             console.log(" i am adding producers",pendingProducers);
             console.log("added");
