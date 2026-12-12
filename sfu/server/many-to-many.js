@@ -51,8 +51,13 @@ wss.on('connection',function connection(ws){
             // fix : send existing producers list to client 
             const existingProducers = [];
             for(const[peerId,peer] of peers.entries()){
+                console.log("breakdown....")
                 if(peerId === wsId) continue;
                 for(const producer of peer.producers.values()){
+                    console.log("SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS")
+                    console.log("SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS")
+                    console.log("producer",producer)
+                    console.log("SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS")
                     existingProducers.push({
                         producerId : producer.id,
                         peerId
@@ -82,7 +87,14 @@ wss.on('connection',function connection(ws){
            const transportId = msg.transportId;
            const peer = peers.get(msg.wsId);
            const entry = peer.transports.get(transportId);
+           console.log("*************************")
+           console.log('entry',entry);
+           console.log("*************************")
+
            const transport = entry.transport;
+           console.log("*************************")
+           console.log('transport',transport);
+           console.log("*************************")
            await transport.connect({dtlsParameters : msg.dtlsParameters});
            ws.send(JSON.stringify({ type : "transportConnected",transportId : transport.id}));
            return;
@@ -102,7 +114,8 @@ wss.on('connection',function connection(ws){
             });
 
             peer.producers.set(producer.id,producer);
-
+            console.log("producer set",peer.producers);
+            
             ws.send(JSON.stringify({ type : "produced",producerId : producer.id}));
             
             // Skip the sender and broadcast the 'newProducer' event to everyone else in the room.

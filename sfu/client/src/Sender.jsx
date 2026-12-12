@@ -32,7 +32,7 @@ export default function Sender(){
         socket.send(JSON.stringify({ role : "producer","action":"connectTransport","dtlsParameters":dtlsParameters ,"transportId": sendTransport.id})) ;
         // handleConnectTransport
         pendingCallbackConnectTransport = callback;
-    });
+    }); 
 
         sendTransport.on("produce",({kind,rtpParameters},callback)=>{
             socket.send(JSON.stringify({action : "produce",transportId : sendTransport.id,kind,rtpParameters}));
